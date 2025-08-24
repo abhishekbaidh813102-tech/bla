@@ -1,0 +1,26 @@
+---
+layout: base.njk
+title: My Health Blog
+---
+
+<section class="hero">
+  <h1>Welcome to My Health Blog</h1>
+  <p>Your daily dose of Fitness, Nutrition and Wellness tips.</p>
+</section>
+
+<section class="latest">
+  <h2>Latest Articles</h2>
+  <div class="grid">
+  {% for post in (collections.posts | reverse) | slice(0,6) %}
+    <article class="card">
+      {% if post.data.image %}
+        <img src="{{ post.data.image }}" alt="{{ post.data.title }}">
+      {% endif %}
+      <h3><a href="{{ post.url }}">{{ post.data.title }}</a></h3>
+      <p class="muted">{{ post.date | date("dd LLL yyyy") }}</p>
+      <p>{{ post.data.excerpt }}</p>
+      <a class="btn" href="{{ post.url }}">Read more</a>
+    </article>
+  {% endfor %}
+  </div>
+</section>

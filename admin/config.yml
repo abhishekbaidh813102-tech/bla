@@ -2,30 +2,33 @@ backend:
   name: git-gateway
   branch: main
 
-media_folder: "images/uploads"
-public_folder: "/images/uploads"
+media_folder: "src/assets/images"
+public_folder: "/assets/images"
 
 collections:
-  - name: "blog"
-    label: "Blog"
-    folder: "posts"
+  - name: "posts"
+    label: "Posts"
+    folder: "src/posts"
     create: true
-    slug: "{{slug}}"
+    slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
     fields:
       - { label: "Title", name: "title", widget: "string" }
       - { label: "Publish Date", name: "date", widget: "datetime" }
+      - { label: "Excerpt", name: "excerpt", widget: "text" }
+      - { label: "Featured Image", name: "image", widget: "image", required: false }
       - { label: "Body", name: "body", widget: "markdown" }
-
   - name: "pages"
     label: "Pages"
     files:
-      - file: "about.html"
+      - file: "src/pages/about.md"
         label: "About Page"
         name: "about"
         fields:
-          - { label: "Content", name: "body", widget: "markdown" }
-      - file: "contact.html"
+          - { label: "Title", name: "title", widget: "string", default: "About" }
+          - { label: "Body", name: "body", widget: "markdown" }
+      - file: "src/pages/contact.md"
         label: "Contact Page"
         name: "contact"
         fields:
-          - { label: "Content", name: "body", widget: "markdown" }
+          - { label: "Title", name: "title", widget: "string", default: "Contact" }
+          - { label: "Body", name: "body", widget: "markdown" }
